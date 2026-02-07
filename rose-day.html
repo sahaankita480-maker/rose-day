@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day Pupu ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      text-align: center;
+      color: #b3003b;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 10px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      width: 80%;
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+      position: relative;
+    }
+
+    button {
+      background: #ff3366;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #cc0052;
+    }
+
+    .surprise {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.25rem;
+    }
+
+    .rose {
+      position: absolute;
+      font-size: 26px;
+      animation: fall linear infinite;
+      top: -40px;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-50px);
+      }
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <h2>Only for Pupu 💕</h2>
+
+  <div class="card">
+    <p>
+      Dear <b>Pupu</b>,  
+      <br><br>
+      Look closely…  
+      even the roses are spelling your name 🌹😌  
+      <br><br>
+      Yes, I’m this obsessed 💖
+    </p>
+
+    <button onclick="showSurprise()">Click here Pupu 😏</button>
+
+    <div class="surprise" id="surprise">
+      🌹🌹🌹  
+      <br>
+      PUPU = My Favourite Person  
+      <br><br>
+      Happy Rose Day, my forever Valentine 💕
+    </div>
+  </div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById("surprise").style.display = "block";
+    }
+
+    const letters = ["🌹P", "🌹U", "🌹P", "🌹U"];
+    const columns = 8; // how many PUPU columns
+    const delayGap = 600;
+
+    for (let c = 0; c < columns; c++) {
+      letters.forEach((letter, i) => {
+        let rose = document.createElement("div");
+        rose.className = "rose";
+        rose.innerHTML = letter;
+        rose.style.left = (c * 12 + 5) + "vw";
+        rose.style.animationDuration = (Math.random() * 2 + 4) + "s";
+        rose.style.animationDelay = (i * delayGap + c * 200) + "ms";
+        document.body.appendChild(rose);
+      });
+    }
+  </script>
+
+</body>
+</html>
